@@ -66,6 +66,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
   providers: [
+    // Note: allowDangerousEmailAccountLinking is enabled to allow users to link
+    // Google/GitHub accounts with the same email to their existing credentials account.
+    // This is a security tradeoff for improved UX in e-commerce scenarios.
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,

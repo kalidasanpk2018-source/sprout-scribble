@@ -5,7 +5,11 @@ import { createSafeActionClient } from "next-safe-action"
 import Stripe from "stripe"
 import { auth } from "../auth"
 
-const stripe = new Stripe(process.env.STRIPE_SECRET!)
+if (!process.env.STRIPE_SECRET) {
+  throw new Error("STRIPE_SECRET environment variable is not set")
+}
+
+const stripe = new Stripe(process.env.STRIPE_SECRET)
 const action = createSafeActionClient()
 
 export const createPaymentIntent = action(

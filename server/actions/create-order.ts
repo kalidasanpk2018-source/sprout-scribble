@@ -23,16 +23,20 @@ export const createOrder = action(
         userID: user.user.id,
       })
       .returning()
-    const orderProducts = products.map(
-      async ({ productID, quantity, variantID }) => {
-        const newOrderProduct = await db.insert(orderProduct).values({
-          quantity,
-          orderID: order[0].id,
-          productID: productID,
-          productVariantID: variantID,
-        })
-      }
+    
+    await Promise.all(
+      products.map(
+        async ({ productID, quantity, variantID }: { productID: number; quantity: number; variantID: number }) => {
+          await db.insert(orderProduct).values({
+            quantity,
+            orderID: order[0].id,
+            productID: productID,
+            productVariantID: variantID,
+          })
+        }
+      )
     )
+    
     return { success: "Order has been added" }
   }
 )

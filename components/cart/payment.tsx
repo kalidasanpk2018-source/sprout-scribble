@@ -17,6 +17,14 @@ export default function Payment() {
     return acc + item.price * item.variant.quantity
   }, 0)
 
+  if (totalPrice <= 0) {
+    return (
+      <div className="max-w-2xl mx-auto p-8 text-center">
+        <p className="text-destructive">Invalid cart total. Please check your cart.</p>
+      </div>
+    )
+  }
+
   return (
     <motion.div className="max-w-2xl mx-auto">
       <Elements
