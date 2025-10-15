@@ -16,7 +16,7 @@ export default async function Home() {
   })
 
   return (
-    <main className="">
+    <main className="123">
       {/* <Algolia /> */}
       <ProductTags />
       <Products variants={data} />
